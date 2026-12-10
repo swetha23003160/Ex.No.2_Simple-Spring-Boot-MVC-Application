@@ -4,65 +4,49 @@
 To develop a Simple Spring Boot MVC (Model-View-Controller) Application that uses a Controller to handle HTTP requests, a Model to pass data, and a View (Thymeleaf) to render dynamic HTML pages.
 
 ## ALGORITHM:
-Create a New Spring Boot Project:
+1. Create a New Spring Boot Project:</br>
+Use Spring Initializr</br>
+2. Add dependencies:</br>
+* Spring Web</br>
+* Thymeleaf</br>
+3. Set Up Project Structure:</br>
+* Create the main class annotated with @SpringBootApplication</br>
+* Create a Controller class using @Controller</br>
+* Add HTML templates under src/main/resources/templates</br>
+4. Create a Controller:</br>
+* Define a method to handle HTTP GET requests using @GetMapping</br>
+* Return a view name (HTML page name) from the controller</br>
+* Pass data to the view using Model object</br>
+5. Create a Model (Optional):</br>
+Define a simple POJO class if you need to pass structured data to the view</br>
+6. Create View Pages (HTML using Thymeleaf):</br>
+* Create an HTML file inside the templates folder</br>
+* Use Thymeleaf syntax (e.g., ${name}) to render dynamic content</br>
+7. Run the Application:</br>
+Run the Spring Boot application from your IDE or command line</br>
+8. Access the Application:</br>
+Open a browser and navigate to http://localhost:8080/</br>
 
-Use Spring Initializr
 
-Add dependencies:
+## PROGRAM:
 
-Spring Web
+spring-mvc-demo/</br>
+├── src/</br>
+│   └── main/</br>
+│       ├── java/</br>
+│       │   └── com.example.mvc/</br>
+│       │       ├── MvcApplication.java</br>
+│       │       └── HomeController.java</br>
+│       └── resources/</br>
+│           ├── templates/</br>
+│           │   └── index.html</br>
+│           └── application.properties</br>
+├── pom.xml</br>
 
-Thymeleaf
-
-Set Up Project Structure:
-
-Create the main class annotated with @SpringBootApplication
-
-Create a Controller class using @Controller
-
-Add HTML templates under src/main/resources/templates
-
-Create a Controller:
-
-Define a method to handle HTTP GET requests using @GetMapping
-
-Return a view name (HTML page name) from the controller
-
-Pass data to the view using Model object
-
-Create a Model (Optional):
-
-Define a simple POJO class if you need to pass structured data to the view
-
-Create View Pages (HTML using Thymeleaf):
-
-Create an HTML file inside the templates folder
-
-Use Thymeleaf syntax (e.g., ${name}) to render dynamic content
-
-Run the Application:
-
-Run the Spring Boot application from your IDE or command line
-
-Access the Application:
-
-Open a browser and navigate to http://localhost:8080/
-## PROGRAM
-spring-mvc-demo/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com.example.mvc/
-│       │       ├── MvcApplication.java
-│       │       └── HomeController.java
-│       └── resources/
-│           ├── templates/
-│           │   └── index.html
-│           └── application.properties
-├── pom.xml
 
 ### pom.xml :
 
+```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
@@ -94,10 +78,12 @@ spring-mvc-demo/
         </dependency>
     </dependencies>
 </project>
+```
 
 ### MvcApplication.java (Main Class):
 
-package com.example.mvc;
+```
+package com.example.experiment2;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -105,12 +91,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class MvcApplication {
     public static void main(String[] args) {
-        SpringApplication.run(MvcApplication.class, args);
+        SpringApplication.run(Experiment2.class, args);
     }
 }
+```
 
 ### HomeController.java (Controller):
 
+```
 package com.example.mvc;
 
 import org.springframework.stereotype.Controller;
@@ -122,12 +110,16 @@ public class HomeController {
 
     @GetMapping("/")
     public String homePage(Model model) {
-        model.addAttribute("message", "Welcome to Spring Boot MVC!");
+        model.addAttribute("message", "Welcome to Spring Boot MVC! This is the first Spring MVC Project");
         return "index";  // refers to index.html in templates folder
     }
 }
+```
+
+
 ### index.html (View – inside src/main/resources/templates/):
 
+```
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -137,8 +129,16 @@ public class HomeController {
     <h1 th:text="${message}">Default Message</h1>
 </body>
 </html>
+```
 
 ### application.properties:
- server.port=8081
+server.port=8081
+
+### Output:
+
+<img width="1916" height="1022" alt="Screenshot 2026-11-19 135849" src="https://github.com/user-attachments/assets/272b9fdc-0ac0-42b9-b76a-532a9bf417ee" />
+
+### Result:
+Thus, The program to develop a Simple Spring Boot MVC (Model-View-Controller) Application that uses a Controller to handle HTTP requests, a Model to pass data, and a View (Thymeleaf) to render dynamic HTML pages is executed successfully.
 
 
